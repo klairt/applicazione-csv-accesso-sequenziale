@@ -3,8 +3,8 @@
 #include <string>
 using namespace std;
 
-
-bool Insert_dati()
+//funzione che inserisce un nuovo indirizzo
+bool Insert_dati(string classe, string descrizione, string numero, string subalterno, string CAP, string ISTAT, double lng, double lat)
 {
 	ifstream read("Comune_Bergamo_-_Numerazione_civica.csv"); //apre il file
 	ofstream write("file_copia.csv");
@@ -15,24 +15,46 @@ bool Insert_dati()
 	   
 	}else
 	{
+		/*
+		FUNZIONAMENTO
+		Copia in line i contenuti di read, copiandoli ad uno ad uno in write fino a raggiungere l'end of file.
+		Dopodiché, inserisce un ultima riga con il nuovo indirizzo inserito dall'utente 
+		*/
 		string line;
 		
-		while(!read.eof())	
+		while(getline(read,line))	
 		{
-			getline(read, line);
 			write<<line<<endl;
 		}
-
-	}
-	
-	return true;
 		
+		write<<classe<<","<<descrizione<<","<<numero<<","<<subalterno<<","<<CAP<<","<<ISTAT<<","<<lng<<","<<lat<<","<<"\n";
+		read.close();
+		write.close();
+		
+		if(remove("Comune_Bergamo_-_Numerazione_civica.csv")==0&&rename("file_copia.csv","Comune_Bergamo_-_Numerazione_civica.csv")==0)
+		{	
+
+			return true;
+		}else
+		{
+			return false;
+		}
+		
+	}
 }
+
+
+
+
 
 
 int main() {
   	
   	int reply; 
+  	string classe, descrizione, numero, subalterno, CAP, ISTAT;
+  	double lng,lat;
+  	
+  	
   	do
 	{
 	
@@ -50,14 +72,31 @@ int main() {
 		{ 
 			//Inserimento
 			
-			bool error=Insert_dati( ); //variabile che controlla se è stato aperto o meno il file
+			cout<<"\nInserire la classe:";
+			getline(cin,classe);
+			cout<<"\nInserire la descrizione:";
+			getline(cin,descrizione);	
+			cout<<"\nInserire il numero:";
+			getline(cin,numero);	
+			cout<<"\nInserire il subalterno:";
+			getline(cin,subalterno);	
+			cout<<"\nInserire il CAP:";
+			getline(cin,CAP);
+			cout<<"\nInserire il ISTAT:";
+			getline(cin,ISTAT);	
+			cout<<"\nInserire la longitudine:";
+			cin>>lng;
+			cout<<"\nInserire la latitudine:";
+			cin>>lat;
+				
+			bool error=Insert_dati(classe,descrizione,numero,subalterno,CAP,ISTAT,lng,lat); //variabile che controlla se è stato aperto o meno il file
 
 		 	if(error==false)
 		 	{
 	 			cout<<"\nErrore nell'apertura del file.\n\n";
 		 	}else
 		 	{
-
+				
             	 cout<<"\nI dati sono stati inseriti correttamente!\n\n";
 
 	 	 	}
@@ -69,6 +108,7 @@ int main() {
 	
 		{ 
 			//Visualizzazione 
+			
 		
 		    break;
 		}
